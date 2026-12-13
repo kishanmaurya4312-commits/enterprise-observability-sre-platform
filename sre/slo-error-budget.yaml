@@ -1,0 +1,17 @@
+service: payments-api
+owner: platform-sre@enterprise-prod.example.com
+window_days: 30
+sla_target_percent: 99.90
+slo_targets:
+  availability:
+    sli: "Good HTTP requests (non-5xx) / Total HTTP requests"
+    target_percent: 99.95
+    error_budget_minutes_30d: 21.6
+  latency_p95:
+    sli: "Requests served under 250ms"
+    target_ms: 250
+    compliance_percent: 99.0
+escalation_policy:
+  burn_rate_fast_alert: 14.4
+  burn_rate_slow_alert: 3.0
+  freeze_deployments_if_remaining_budget_below_percent: 10.0

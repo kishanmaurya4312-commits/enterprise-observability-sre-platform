@@ -1,0 +1,19 @@
+# Terraform
+.terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+
+# Secrets & Credentials
+*.env
+*webhook*secret*
+alertmanager-secrets.yml
+
+# Python & Logs
+__pycache__/
+*.pyc
+*.log
+.DS_Store
+Thumbs.db

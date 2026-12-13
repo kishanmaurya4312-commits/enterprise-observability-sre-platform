@@ -1,0 +1,3 @@
+resource_group_name = "rg-observability-prod"
+location            = "eastus2"
+oncall_email        = "oncall-sre@enterprise-prod.example.com"

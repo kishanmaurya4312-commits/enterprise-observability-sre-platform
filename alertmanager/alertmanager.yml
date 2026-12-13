@@ -1,0 +1,42 @@
+global:
+  resolve_timeout: 5m
+  smtp_smarthost: "smtp.office365.com:587"
+  smtp_from: "sre-alerts@enterprise-prod.example.com"
+  smtp_require_tls: true
+
+route:
+  group_by: ["alertname", "cluster", "severity"]
+  group_wait: 30s
+  group_interval: 5m
+  repeat_interval: 4h
+  receiver: "msteams-sre-channel"
+  routes:
+    - match:
+        severity: critical
+      receiver: "critical-escalation"
+      repeat_interval: 30m
+    - match:
+        severity: warning
+      receiver: "msteams-sre-channel"
+      repeat_interval: 2h
+
+inhibit_rules:
+  - source_match:
+      severity: "critical"
+    target_match:
+      severity: "warning"
+    equal: ["alertname", "instance"]
+
+receivers:
+  - name: "msteams-sre-channel"
+    webhook_configs:
+      - url: "http://prometheus-msteams.monitoring.svc.cluster.local:2000/sre-alerts"
+        send_resolved: true
+
+  - name: "critical-escalation"
+    webhook_configs:
+      - url: "http://prometheus-msteams.monitoring.svc.cluster.local:2000/sre-critical"
+        send_resolved: true
+    email_configs:
+      - to: "oncall-sre@enterprise-prod.example.com"
+        send_resolved: true
